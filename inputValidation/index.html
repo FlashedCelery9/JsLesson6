@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+<form>
+    <label>Тільки цифри</label> <br>
+
+    <input id="just_numbers" placeholder="цифри..."><br>
+    <label>Тільки англ букви</label> <br>
+    <input id="just_EN_let" placeholder="букви анл...."><br>
+    <label>Тільки англ букви великі</label> <br>
+    <input id="just_EN_let_Upper" placeholder="букви анл верх. рег..."><br>
+</form>
+<script>
+    let just_numbers = document.querySelector('#just_numbers');
+    let just_EN_let = document.querySelector('#just_EN_let');
+    let just_EN_let_Upper = document.querySelector('#just_EN_let_Upper');
+
+    just_numbers.addEventListener('input', (e) => {
+        let str = e.target.value;
+        str.match(/^\d+$/) ? e.target.value = str.match(/^\d+$/) : e.target.value = str.slice(0, str.length - 1);
+    });
+
+    just_EN_let.addEventListener('input', (e) => {
+        let str = e.target.value;
+        str.match(/^[a-z]+$/) ? e.target.value = str.match(/^[a-z]+$/) : e.target.value = str.slice(0, str.length - 1);
+    });
+
+    just_EN_let_Upper.addEventListener('input', (e) => {
+        let str = e.target.value;
+        str.match(/^[A-Z]+$/) ? e.target.value = str.match(/^[A-Z]+$/) : e.target.value = str.slice(0, str.length - 1);
+    });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<form id="userForm">
+    <input type="text" placeholder="firstname" name="firstname">
+    <input type="text" placeholder="lastname" name="lastname">
+    <input type="number" placeholder="phoneNumber" name="phone">
+    <input type="submit" value="submit">
+</form>
+
+<script>
+    document.getElementById('userForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formdata = new FormData(e.target);
+        formdata.forEach((item, key) => {
+            sessionStorage.setItem(key, item);
+        });
+
+        formdata.forEach((item, key) => {
+            localStorage.setItem(key, item)
+
+        });
+window.location.href = 'GoToPage.html';
+
+
+
+        // console.log(dataForm.get('firstname'))
+// // кількість сутностей в localStorage
+// console.log(localStorage.length)
+// // отримати ключ по індексу
+// console.log(localStorage.key(1))
+// // отримаємо значення по ключу
+// console.log(localStorage.getItem('key1'))
+// // засети значення
+// localStorage.setItem('key3', 'value3')
+// // видалити по ключу
+// localStorage.removeItem('key3')
+// // очистити все
+// localStorage.clear()
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div id="allParams">
+
+</div>
+
+<div id="Task3">
+
+</div>
+<button id="clean">Clean sesionStorage</button>
+
+<script>
+    const params = (new URL(document.location)).searchParams;
+    console.log(params.get('lastname'));
+    document.getElementById('allParams').innerHTML = `
+    <ul>
+    <li>FirstName: ${sessionStorage.getItem('firstname')}</li>
+    <li>LastName: ${sessionStorage.getItem('lastname')}</li>
+    <li>Phone: ${sessionStorage.getItem('phone')}</li>
+
+</ul>
+    `;
+
+    //2
+    document.getElementById('clean').addEventListener('click', (e) => {
+        sessionStorage.removeItem('firstname');
+        sessionStorage.removeItem('lastname');
+        sessionStorage.removeItem('phone');
+
+        window.location.href = 'index.html';
+    })
+
+    //3
+    let task3 = document.getElementById('Task3');
+    if(localStorage.length > 2){
+        task3.innerHTML += `<ul id="task3Ul"></ul>`
+        for(let i=0; i<localStorage.length-1; i++){
+            ul3 = document.getElementById('task3Ul');
+            let key = localStorage.key(i);
+            // switch (key){
+            //     case 'firstname':
+            //         ul3.innerHTML += `<li>FirsName: ${localStorage.getItem(key)}</li>`;
+            //         break;
+            //     case 'lastname':
+            //         ul3.innerHTML += `<li>LastName: ${localStorage.getItem(key)}</li>`;
+            //         break;
+            //     case 'phone':
+            //         ul3.innerHTML += `<li>Phone: ${localStorage.getItem(key)}</li>`;
+            //         break;
+            //
+            // }
+            // switch (i){
+            //     case 2:
+            //         ul3.innerHTML += `<li>FirsName: ${localStorage.getItem(key)}</li>`;
+            //         break;
+            //     case 3:
+            //         ul3.innerHTML += `<li>LastName: ${localStorage.getItem(key)}</li>`;
+            //         break;
+            //     case 4:
+            //         ul3.innerHTML += `<li>Phone: ${localStorage.getItem(key)}</li>`;
+            //         break;
+            //
+            // }
+
+
+
+
+        }
+    }
+</script>
+</body>
+</html>
