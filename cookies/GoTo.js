@@ -50,6 +50,26 @@ function refreshHTML(){
         <li>LastName: ${getCookies('lastname')}</li>
         <li>Phone: ${getCookies('phone')}</li>
 
-    </ul>`
+    </ul>
+    `
+
 }
+
+document.getElementById('edit').addEventListener('submit', (e) => {
+    let formData = new FormData(e.target);
+    if(formData.get("password") === getCookies('password')){
+        formData.forEach((item, key) => {
+           if(key !== 'password'){
+               setCookie(key, item);
+           }
+        });
+        window.alert('User info could not be updated!');
+    }
+    else{
+        window.alert("Please enter a valid password");
+    }
+});
+document.getElementById('phone').addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/\D/g, '');
+});
 refreshHTML();

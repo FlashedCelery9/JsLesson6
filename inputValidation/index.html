@@ -23,8 +23,7 @@
     let just_EN_let_Upper = document.querySelector('#just_EN_let_Upper');
 
     just_numbers.addEventListener('input', (e) => {
-        let str = e.target.value;
-        str.match(/^\d+$/) ? e.target.value = str.match(/^\d+$/) : e.target.value = str.slice(0, str.length - 1);
+        e.target.value = e.target.value.replace(/\D/g, '');
     });
 
     just_EN_let.addEventListener('input', (e) => {
